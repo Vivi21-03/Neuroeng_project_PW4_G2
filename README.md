@@ -111,5 +111,10 @@ A comprehensive trustworthiness assessment was conducted in `PW4_FUTURE_AI.ipynb
 
 ## 📚 References
 
-1. **FUTURE-AI Guidelines**: Lekadir, K., Frangi, A. F., Porras, A. R., et al. (2025). *FUTURE-AI: international consensus guideline for trustworthy and deployable artificial intelligence in healthcare*. BMJ, 388, e081554.
-2. **Dataset**: Surveillance, Epidemiology, and End Results (SEER) Program, National Cancer Institute (NCI) — Breast Cancer Clinical Dataset (`[inserisci riferimento/link specifico al dataset SEER usato]`).
+1. Lekadir, K., Frangi, A. F., Porras, A. R., et al. (2025). *FUTURE-AI: international consensus guideline for trustworthy and deployable artificial intelligence in healthcare*. BMJ, 388, e081554.
+2. Giaquinto AN, Sung H, Newman LA, et al. Breast cancer statistics 2024. CA Cancer J Clin. 2024. doi:10.3322/caac.21863
+3. Jiao D, Ma Y, Zhu J, et al. Impact of marital status on prognosis of patients with invasive breast cancer: a population-based study using SEER database. Front Oncol. 2022;12:913929. doi:10.3389/fonc.2022.913929
+4. Osborne C, Ostir GV, Du X, Peek MK, Goodwin JS. The influence of marital status on the stage at diagnosis, treatment, and survival of older women with breast cancer. Breast Cancer Res Treat. 2005. doi:10.1007/s10549-005-3702-4
+5. Curtis E, Quale C, Haggstrom D, Smith-Bindman R. Racial and ethnic differences in breast cancer survival: how much is explained by screening, tumor severity, biology, treatment, comorbidities, and demographics? Cancer. 2008 (PMC2674622).
+6. Kleinberg J, Mullainathan S, Raghavan M. Inherent trade-offs in the fair determination of risk scores. 2016; Chouldechova A. Fair prediction with disparate impact. Big Data. 2017.
+7. **Dataset**: Surveillance, Epidemiology, and End Results (SEER) Program, National Cancer Institute (NCI) — Breast Cancer Clinical Dataset (`[inserisci riferimento/link specifico al dataset SEER usato]`).
