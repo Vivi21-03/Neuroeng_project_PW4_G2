@@ -1,0 +1,27 @@
+# Python Virtual Environment
+.venv/
+neuro_env/
+PW_venv/
+env/
+venv/
+ENV/
+*.env/
+
+#  Python temporal files and cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Jupyter Notebook Checkpoints
+.ipynb_checkpoints/
+
+# System and IDE configuration files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+.vscode/
+.idea/
+models/
+results/
