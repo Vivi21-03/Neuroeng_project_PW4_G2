@@ -76,3 +76,40 @@ jupyter notebook
 ```
 > **Note for VS Code / Jupyter**: when opening a notebook (`.ipynb`), make sure to select the kernel named **`Python (PW4 venv)`** or the `.venv/bin/python` interpreter in the top-right corner.
 
+---
+
+## 🧠 Methodology & Key Design Choices
+
+* **Preprocessing & Feature Selection (`PW4_EDA_preprocessing.ipynb`)**: Clinical variables were cleaned, encoded, and evaluated for multicollinearity using Variance Inflation Factor (VIF) and correlation analysis to prevent redundant predictors and data leakage prior to modeling.
+* **Model Architecture (`PW4_ML_pipeline_final.ipynb`)**: A regularized **Logistic Regression** classifier coupled with **spline transformations on Age** (`LR + Age Spline`) was selected to capture non-linear age-related risk while maintaining clinical interpretability. Hyperparameters were tuned via nested/stratified cross-validation (including a dense grid refinement).
+* **Calibration & Decision Thresholding**: Predicted probabilities were calibrated (`[Sigmoid / Isotonic]`) and the classification threshold was selected strictly on out-of-fold cross-validation predictions to balance clinical sensitivity (minimizing false negatives) against false positives before evaluating on the held-out test set.
+* **Handling Class Imbalance (`PW4_class_weights.ipynb`)**: Cost-sensitive learning via `class_weights` was investigated in a dedicated ablation study and intentionally excluded from the final pipeline, as it distorted probability calibration without improving overall discrimination.
+
+---
+
+## 🛡️ FUTURE-AI Audit Summary
+
+A comprehensive trustworthiness assessment was conducted in `PW4_FUTURE_AI.ipynb`:
+
+| Pillar | Verification & Key Findings |
+| :--- | :--- |
+| **Fairness** | Subgroup performance evaluated across demographic attributes (`Race`, `Marital Status`, `Age`). Removing sensitive attributes (`final_model_nosens.joblib`) yielded `[comparable / improved]` equity metrics. |
+| **Universality** | Evaluated across patient subpopulations and clinical staging strata to check generalizability within the SEER cohort. |
+| **Traceability** | Full end-to-end reproducibility ensured via fixed random seeds, deterministic preprocessing (`common.ipynb`), versioned dependencies (`requirements.txt`), and structured artifact logging (`models/model_card.json`). |
+| **Usability** | Calibrated risk probabilities paired with clinically interpretable odds ratios/feature effects support transparent decision-making. |
+| **Robustness** | Stress-tested against input perturbations and missing/noisy clinical entries (`[summary of stability outcome]`). |
+| **Explainability** | Global and local feature attributions analyzed via model coefficients/spline effects and post-hoc explanations (`[e.g., SHAP / permutation importance]`). |
+
+---
+
+## ⚠️ Limitations & Future Work
+
+* **Cohort Scope & Retrospective Bias**: The SEER dataset reflects retrospective US registry data and lacks granular treatment regimens, comorbidities, and molecular biomarkers beyond standard hormone receptor status.
+* **External Validation**: Before any clinical translation, the calibrated pipeline requires external validation on independent, multi-center hospital cohorts to verify calibration drift and demographic transferability.
+
+---
+
+## 📚 References
+
+1. **FUTURE-AI Guidelines**: Lekadir, K., Frangi, A. F., Porras, A. R., et al. (2025). *FUTURE-AI: international consensus guideline for trustworthy and deployable artificial intelligence in healthcare*. BMJ, 388, e081554.
+2. **Dataset**: Surveillance, Epidemiology, and End Results (SEER) Program, National Cancer Institute (NCI) — Breast Cancer Clinical Dataset (`[inserisci riferimento/link specifico al dataset SEER usato]`).
